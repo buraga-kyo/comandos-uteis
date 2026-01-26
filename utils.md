@@ -1,0 +1,11 @@
+# Monitorar n8n
+journalctl -u n8n-main -u n8n-worker -f
+
+systemctl start n8n-main 
+
+vim /etc/systemd/system/n8n-worker.service 
+vim /etc/systemd/system/n8n-main.service 
+
+vim /etc/nginx/sites-available/n8n 
+
+sudo ln -s /etc/nginx/sites-available/plano /etc/nginx/sites-enabled/plano
