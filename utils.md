@@ -9,3 +9,5 @@ vim /etc/systemd/system/n8n-main.service
 vim /etc/nginx/sites-available/n8n 
 
 sudo ln -s /etc/nginx/sites-available/plano /etc/nginx/sites-enabled/plano
+
+sudo -u postgres psql 
