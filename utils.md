@@ -15,5 +15,5 @@ sudo -u postgres psql
 # SSH PERSISTENTE
 ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 USUARIO@IP
 
-journalctl -u baileys-api -f
+journalctl -u baileys-api -f 
 systemctl daemon-reload 
