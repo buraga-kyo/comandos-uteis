@@ -11,3 +11,6 @@ vim /etc/nginx/sites-available/n8n
 sudo ln -s /etc/nginx/sites-available/plano /etc/nginx/sites-enabled/plano
 
 sudo -u postgres psql 
+
+# SSH PERSISTENTE
+ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 USUARIO@IP
