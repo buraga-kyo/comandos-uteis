@@ -1,4 +1,4 @@
----
+
 
 ## 🧠 VISÃO GERAL
 
@@ -14,8 +14,6 @@
 Aqui não há clique colorido de painel corporativo.  
 Aqui há comandos.  
 Ferro, terminal e intenção.
-
----
 
 # 🔥 MONITORAMENTO DO N8N
 
