@@ -2,7 +2,7 @@
 
 ## 🧠 VISÃO GERAL
 
-Este repositório-documento é um mapa de sobrevivência para operar os componentes centrais do ecossistema:
+- Este repositório-documento é um mapa de sobrevivência para operar os componentes centrais do ecossistema:
 
 - **n8n** -> motor das automações
 - **Baileys API** -> ponte com o WhatsApp
