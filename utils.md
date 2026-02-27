@@ -17,3 +17,6 @@ ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 USUARIO@IP
 
 journalctl -u baileys-api -f 
 systemctl daemon-reload 
+# usuario comum com privilegios de root em um certo diretorio
+sudo chown -R bragaus:bragaus /caminho/do/diretorio
+sudo chmod -R u+rwx /caminho/do/diretorio
