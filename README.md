@@ -1,0 +1,197 @@
+---
+
+## 🧠 VISÃO GERAL
+
+Este repositório-documento é um mapa de sobrevivência para operar os componentes centrais do ecossistema:
+
+- **n8n** -> motor das automações
+- **Baileys API** -> ponte com o WhatsApp
+- **Nginx** -> sentinela do tráfego
+- **systemd** -> invocador de serviços persistentes
+- **Postgres** -> cofre de dados
+- **SSH** -> cordão umbilical com a máquina remota
+
+Aqui não há clique colorido de painel corporativo.  
+Aqui há comandos.  
+Ferro, terminal e intenção.
+
+---
+
+# 🔥 MONITORAMENTO DO N8N
+
+Acompanhar os serviços principais do n8n em tempo real:
+
+```bash
+journalctl -u n8n-main -u n8n-worker -f
+```
+
+Iniciar o serviço principal do n8n:
+
+```bash
+systemctl start n8n-main
+```
+
+---
+
+# ⚙️ EDIÇÃO DOS SERVIÇOS SYSTEMD
+
+Arquivos de serviço do worker e do processo principal do n8n:
+
+```bash
+vim /etc/systemd/system/n8n-worker.service
+vim /etc/systemd/system/n8n-main.service
+```
+
+Depois de qualquer alteração em arquivos de serviço, recarregue o systemd:
+
+```bash
+systemctl daemon-reload
+```
+
+> Quando você altera a engrenagem invisível, precisa avisar o daemon.  
+> Caso contrário, ele continua adorando o passado.
+
+---
+
+# 🌐 CONFIGURAÇÃO DO NGINX
+
+Editar a configuração do site do n8n:
+
+```bash
+vim /etc/nginx/sites-available/n8n
+```
+
+Criar link simbólico para habilitar um site no nginx:
+
+```bash
+sudo ln -s /etc/nginx/sites-available/plano /etc/nginx/sites-enabled/plano
+```
+
+> No nginx, `sites-available` é o arsenal.  
+> `sites-enabled` é o front de batalha.
+
+---
+
+# 🐘 ACESSO AO POSTGRES
+
+Entrar no console do PostgreSQL como usuário postgres:
+
+```bash
+sudo -u postgres psql
+```
+
+---
+
+# 🛰️ SSH PERSISTENTE
+
+Conexão SSH com keepalive para reduzir quedas por ociosidade:
+
+```bash
+ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 USUARIO@IP
+```
+
+### O que isso faz
+
+- envia um sinal a cada **30 segundos**
+- tolera até **6 falhas**
+- ajuda a manter a conexão viva em redes temperamentais
+
+Porque a internet, às vezes, age como um pombo-correio embriagado.
+
+---
+
+# 📡 MONITORAMENTO DA BAILEYS API
+
+Acompanhar logs da API em tempo real:
+
+```bash
+journalctl -u baileys-api -f
+```
+
+---
+
+# 🛠️ CONTROLE DE PERMISSÕES
+
+Dar posse de um diretório para o usuário `bragaus`:
+
+```bash
+sudo chown -R bragaus:bragaus /caminho/do/diretorio
+```
+
+Conceder permissão total de leitura, escrita e execução para o dono:
+
+```bash
+sudo chmod -R u+rwx /caminho/do/diretorio
+```
+
+## Quando usar
+
+Use isso quando um diretório precisar ser manipulado por um usuário comum com privilégios operacionais naquele caminho específico.
+
+> Permissão errada é uma das formas mais antigas de feitiçaria mal executada no Linux.
+
+---
+
+# 🧷 RESUMO OPERACIONAL
+
+## Logs ao vivo
+
+```bash
+journalctl -u n8n-main -u n8n-worker -f
+journalctl -u baileys-api -f
+```
+
+## Inicialização e recarga
+
+```bash
+systemctl start n8n-main
+systemctl daemon-reload
+```
+
+## Edição de arquivos críticos
+
+```bash
+vim /etc/systemd/system/n8n-worker.service
+vim /etc/systemd/system/n8n-main.service
+vim /etc/nginx/sites-available/n8n
+```
+
+## Habilitar site no nginx
+
+```bash
+sudo ln -s /etc/nginx/sites-available/plano /etc/nginx/sites-enabled/plano
+```
+
+## Banco de dados
+
+```bash
+sudo -u postgres psql
+```
+
+## SSH persistente
+
+```bash
+ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 USUARIO@IP
+```
+
+## Permissões
+
+```bash
+sudo chown -R bragaus:bragaus /caminho/do/diretorio
+sudo chmod -R u+rwx /caminho/do/diretorio
+```
+
+---
+
+# ☠️ MANIFESTO FINAL
+
+**Servidor não é painel.**  
+Servidor é território.
+
+Cada serviço ativo é uma fogueira acesa na noite digital.  
+Cada log é um sussurro do sistema.  
+Cada permissão ajustada é uma porta aberta ou fechada no labirinto.
+
+Mantenha os processos vivos.  
+Monitore os sinais.  
+E nunca confie num daemon que você não recarregou.
