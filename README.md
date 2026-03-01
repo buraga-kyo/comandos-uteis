@@ -193,3 +193,12 @@ Cada permissão ajustada é uma porta aberta ou fechada no labirinto.
 Mantenha os processos vivos.  
 Monitore os sinais.  
 E nunca confie num daemon que você não recarregou.
+
+---
+# Rodar Virtualbox com kernel sem suporte a virtualizacao
+  ```bash
+  sudo systemctl stop libvirtd 2>/dev/null || true
+  sudo systemctl stop virtqemud 2>/dev/null || true
+  sudo modprobe -r kvm_amd kvm
+```
+---
