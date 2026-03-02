@@ -178,6 +178,86 @@ ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 USUARIO@IP
 sudo chown -R bragaus:bragaus /caminho/do/diretorio
 sudo chmod -R u+rwx /caminho/do/diretorio
 ```
+# Tmux - Comandos Uteis
+
+Pequeno grimorio para navegar pelo `tmux` sem se perder no labirinto das sessoes.
+
+## Atalhos principais
+
+### Movimentacao e sessoes
+- `Ctrl + b` `p` - voltar para a janela anterior
+- `Ctrl + b` `c` - criar uma nova janela
+- `Ctrl + b` `0`
+- `Ctrl + b` `1`
+- `Ctrl + b` `2`
+- `Ctrl + b` `3`  
+  - alternar entre janelas pelo numero
+
+### Divisao de tela
+- `Ctrl + b` `"` - dividir horizontalmente
+- `Ctrl + b` `%` - dividir verticalmente
+
+### Navegacao entre paineis
+- `Ctrl + b` + setas - mover entre os paineis
+
+### Listar e acessar sessoes
+- `tmux ls` - listar todas as sessoes ativas
+- `tmux a -t NUMERO` - anexar na sessao pelo numero
+
+### Organizacao
+- `Ctrl + b` `$` - renomear a sessao
+- `Ctrl + b` `z` - focar / maximizar o painel atual
+- `Ctrl + b` `w` - abrir modo interativo para escolher janelas
+
+---
+
+## Exemplo de uso
+
+### Listar sessoes abertas
+```bash
+tmux ls
+```
+
+### Entrar em uma sessao especifica
+```bash
+tmux a -t 0
+```
+
+### Criar uma nova sessao
+```bash
+tmux
+```
+
+---
+
+## Resumo rapido
+
+| Atalho / Comando   | Acao |
+|--------------------|------|
+| `Ctrl + b p`       | Voltar para a janela anterior |
+| `Ctrl + b c`       | Criar nova janela |
+| `Ctrl + b 0..9`    | Ir para a janela pelo numero |
+| `Ctrl + b "`       | Dividir horizontalmente |
+| `Ctrl + b %`       | Dividir verticalmente |
+| `Ctrl + b + setas` | Navegar entre paineis |
+| `tmux ls`          | Listar sessoes ativas |
+| `tmux a -t NUMERO` | Entrar em uma sessao |
+| `Ctrl + b $`       | Renomear sessao |
+| `Ctrl + b z`       | Maximizar/restaurar painel |
+| `Ctrl + b w`       | Modo interativo de janelas |
+
+---
+
+## Nota
+
+No `tmux`, o prefixo padrao e:
+
+```bash
+Ctrl + b
+```
+
+Ou seja, quase todos os atalhos comecam com esse prefixo.  
+E como bater na porta da nave antes de entrar no compartimento certo.
 
 ---
 
