@@ -261,24 +261,60 @@ E como bater na porta da nave antes de entrar no compartimento certo.
 
 ---
 
-# ☠️ MANIFESTO FINAL
+# Gerar módulos NestJS em lote
 
-**Servidor não é painel.**  
-Servidor é território.
+Este script automatiza a criação de **controllers** e **services** para vários módulos de uma vez no NestJS.
 
-Cada serviço ativo é uma fogueira acesa na noite digital.  
-Cada log é um sussurro do sistema.  
-Cada permissão ajustada é uma porta aberta ou fechada no labirinto.
+## Script
 
-Mantenha os processos vivos.  
-Monitore os sinais.  
-E nunca confie num daemon que você não recarregou.
-
----
-# Rodar Virtualbox com kernel sem suporte a virtualizacao
-  ```bash
-  sudo systemctl stop libvirtd 2>/dev/null || true
-  sudo systemctl stop virtqemud 2>/dev/null || true
-  sudo modprobe -r kvm_amd kvm
+```bash
+for module in health auth users products orders payments downloads; do
+  npx nest g controller modules/$module
+  npx nest g service modules/$module
+done
 ```
----
+
+## O que ele faz
+
+Para cada módulo listado, o loop executa:
+
+- `npx nest g controller modules/<modulo>`
+- `npx nest g service modules/<modulo>`
+
+No caso acima, ele gera os módulos:
+
+- `health`
+- `auth`
+- `users`
+- `products`
+- `orders`
+- `payments`
+- `downloads`
+
+## Exemplo de uso
+
+Rode diretamente no terminal, dentro da raiz do projeto NestJS:
+
+```bash
+for module in health auth users products orders payments downloads; do
+  npx nest g controller modules/$module
+  npx nest g service modules/$module
+done
+```
+
+## Dica
+
+Se quiser reutilizar isso depois, você pode salvar como um script shell, por exemplo:
+
+```bash
+vim gerar-modulos.sh
+```
+
+## Rodar for no terminal, exemplo:
+```
+for module in health auth users products orders payments downloads; do
+  npx nest g controller modules/$module
+  npx nest g service modules/$module
+done
+```
+
