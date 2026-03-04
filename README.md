@@ -291,25 +291,6 @@ No caso acima, ele gera os módulos:
 - `payments`
 - `downloads`
 
-## Exemplo de uso
-
-Rode diretamente no terminal, dentro da raiz do projeto NestJS:
-
-```bash
-for module in health auth users products orders payments downloads; do
-  npx nest g controller modules/$module
-  npx nest g service modules/$module
-done
-```
-
-## Dica
-
-Se quiser reutilizar isso depois, você pode salvar como um script shell, por exemplo:
-
-```bash
-vim gerar-modulos.sh
-```
-
 ## Rodar for no terminal, exemplo:
 ```
 for module in health auth users products orders payments downloads; do
