@@ -299,3 +299,12 @@ for module in health auth users products orders payments downloads; do
 done
 ```
 
+## Rodar um comando em loop
+```
+while true; do
+  python3 meu_script.py
+  echo "Script terminou. Reiniciando em 2 segundos..."
+  sleep 2
+done
+```
+
