@@ -2,23 +2,7 @@
 ```bash
 setxkbmap us
 ```
-
-## 🧠 VISÃO GERAL
-
-- Este repositório-documento é um mapa de sobrevivência para operar os componentes centrais do ecossistema:
-
-- **n8n** -> motor das automações
-- **Baileys API** -> ponte com o WhatsApp
-- **Nginx** -> sentinela do tráfego
-- **systemd** -> invocador de serviços persistentes
-- **Postgres** -> cofre de dados
-- **SSH** -> cordão umbilical com a máquina remota
-
-Aqui não há clique colorido de painel corporativo.  
-Aqui há comandos.  
-Ferro, terminal e intenção.
-
-# 🔥 MONITORAMENTO DO N8N
+#  MONITORAMENTO DO N8N
 
 Acompanhar os serviços principais do n8n em tempo real:
 
@@ -34,7 +18,7 @@ systemctl start n8n-main
 
 ---
 
-# ⚙️ EDIÇÃO DOS SERVIÇOS SYSTEMD
+# EDIÇÃO DOS SERVIÇOS SYSTEMD
 
 Arquivos de serviço do worker e do processo principal do n8n:
 
@@ -54,7 +38,7 @@ systemctl daemon-reload
 
 ---
 
-# 🌐 CONFIGURAÇÃO DO NGINX
+# CONFIGURAÇÃO DO NGINX
 
 Editar a configuração do site do n8n:
 
@@ -83,7 +67,7 @@ sudo -u postgres psql
 
 ---
 
-# 🛰️ SSH PERSISTENTE
+# SSH PERSISTENTE
 
 Conexão SSH com keepalive para reduzir quedas por ociosidade:
 
@@ -101,7 +85,7 @@ Porque a internet, às vezes, age como um pombo-correio embriagado.
 
 ---
 
-# 📡 MONITORAMENTO DA BAILEYS API
+# MONITORAMENTO DA BAILEYS API
 
 Acompanhar logs da API em tempo real:
 
@@ -111,7 +95,7 @@ journalctl -u baileys-api -f
 
 ---
 
-# 🛠️ CONTROLE DE PERMISSÕES
+# CONTROLE DE PERMISSÕES
 
 Dar posse de um diretório para o usuário `bragaus`:
 
@@ -133,7 +117,7 @@ Use isso quando um diretório precisar ser manipulado por um usuário comum com 
 
 ---
 
-# 🧷 RESUMO OPERACIONAL
+# RESUMO OPERACIONAL
 
 ## Logs ao vivo
 
@@ -183,9 +167,7 @@ sudo chmod -R u+rwx /caminho/do/diretorio
 ```
 # Tmux - Comandos Uteis
 
-Pequeno grimorio para navegar pelo `tmux` sem se perder no labirinto das sessoes.
-
-## Atalhos principais
+Pequeno grimorio para navegar pelo `tmux`
 
 ### Movimentacao e sessoes
 - `Ctrl + b` `p` - voltar para a janela anterior
@@ -230,7 +212,6 @@ tmux a -t 0
 ```bash
 tmux
 ```
-
 ---
 
 ## Resumo rapido
