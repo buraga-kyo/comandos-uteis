@@ -1,4 +1,7 @@
-
+## trocar de idioma pelot terminal
+```bash
+jsetxkbmap us
+```
 
 ## 🧠 VISÃO GERAL
 
