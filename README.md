@@ -1,4 +1,11 @@
-## trocar de idioma pelot terminal
+# Definir qual monitor vor a ser p principal para o AwesomeWM
+
+```bash
+xrandr --query
+xrandr --output HDMI-1 --primary
+```
+
+# trocar de idioma pelot terminal
 ```bash
 setxkbmap us
 ```
