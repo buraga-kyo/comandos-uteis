@@ -1,5 +1,9 @@
-# Definir qual monitor vor a ser p principal para o AwesomeWM
+# Vim multiplos cursores
+```bash
+Ctrl + n
+```
 
+# Definir qual monitor vai ser o principal para o AwesomeWM
 ```bash
 xrandr --query
 xrandr --output HDMI-1 --primary
