@@ -1,6 +1,7 @@
 # Replay com tempo do que foi feito no terminal
 ```bash
 script -a pentest.txt -t 2> pentest.log
+scriptreplay pentest.log pentest.txt
 ```
 
 # Vim multiplos cursores
